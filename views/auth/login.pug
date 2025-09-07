@@ -1,0 +1,39 @@
+extends ../layout/index
+
+block contenido
+
+    div.py-4
+        h1.text-4xl.my-10.font-extrabold.text-center Bienes
+            span.font-normal.text-center Raices
+        h2.text-center.text-2xl.font-extrabold=pagina
+
+
+        div.mt-8.mx-auto.max-w-md
+
+
+            div.bg-white.py-8.px-4.shadow
+
+                if errores
+                    div(class="max-w-md mx-auto my-10")
+                        each error in errores
+                            p.bg-red-300.text-width.uppercase.text-xs.text-center.p-2.mb-1.font-bold=error.msg
+
+
+
+                form.space-y-6(method="POST" action="/auth/login")
+
+                    input(type="hidden" name="_csrf" value= csrfToken)
+                    
+                    div
+                        label.block.text-sm.uppercase.text-gray-500.mb-2.font-bold(for="email") Tu Email
+                        input#email.w-full.px-3.py-2.border.border-gray-300.rounded-md.placeholder-gray-400(placeholder="Tu email" type="email" name="email")
+
+                    div
+                        label.block.text-sm.uppercase.text-gray-500.mb-2.font-bold(for="password") Tu contraseña
+                        input#password.w-full.px-3.py-2.border.border-gray-300.rounded-md.placeholder-gray-400(placeholder="Tu contraseña" type="password" name="password")
+
+                    div.flex.items-center.justify-between
+                        a.text-gray-500.text-xs(href="/auth/registro") ¿Eres Nuevo? Crear registro
+                        a.text-gray-500.text-xs(href="/auth/olvide-Password") Olvidé mi password
+
+                    input(class = "w-full bg-indigo-300 hover:bg-indigo-950 text-white font-bold py-3 cursor-pointer"  type="submit" value="Iniciar sesión")
